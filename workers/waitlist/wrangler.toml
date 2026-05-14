@@ -1,0 +1,19 @@
+# Cloudflare Worker — PRIMAL waitlist endpoint.
+#
+# Secrets (set via `wrangler secret put`):
+#   RESEND_API_KEY        Resend API token (starts with re_)
+#   RESEND_AUDIENCE_ID    Resend Audience UUID
+#
+# Optional secret:
+#   ALLOWED_ORIGIN        Lock CORS to the site origin (e.g. https://primalaiagents.com)
+#                         Omit to leave open.
+
+name = "primal-waitlist"
+main = "src/index.ts"
+compatibility_date = "2026-05-01"
+# Module workers + global fetch are default in modern compatibility dates.
+
+# No bindings, no KV, no R2 — Resend is the only side-effect.
+
+[observability]
+enabled = true
